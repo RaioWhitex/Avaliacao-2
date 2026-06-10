@@ -1,0 +1,105 @@
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --star-on:  #f5c518;
+  --star-off: #d9d9d9;
+  --font:     'Poppins', sans-serif;
+}
+
+body {
+  font-family: var(--font);
+  background: #ffffff;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── WIDGET ── */
+.widget {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* ── STARS ── */
+.stars {
+  display: flex;
+  gap: 12px;
+  /* Reverse trick: stars laid out RTL so :has sibling selector works forward */
+  flex-direction: row-reverse;
+}
+
+.star {
+  font-size: 4rem;
+  color: var(--star-off);
+  cursor: pointer;
+  transition: color .2s ease, transform .2s ease;
+  line-height: 1;
+  user-select: none;
+}
+
+/*
+  CSS-only hover fill trick using row-reverse + general sibling:
+  When hovering star N, color it + all stars AFTER it in DOM
+  (which visually appear BEFORE it due to row-reverse)
+*/
+.stars:hover .star                { color: var(--star-off); }
+.stars .star:hover,
+.stars .star:hover ~ .star        { color: var(--star-on); transform: scale(1.12); }
+
+/* ── ACTIVE STARS via radio ── */
+
+/* 1 star */
+#r1:checked ~ .widget .s1 { color: var(--star-on); }
+
+/* 2 stars */
+#r2:checked ~ .widget .s1,
+#r2:checked ~ .widget .s2 { color: var(--star-on); }
+
+/* 3 stars */
+#r3:checked ~ .widget .s1,
+#r3:checked ~ .widget .s2,
+#r3:checked ~ .widget .s3 { color: var(--star-on); }
+
+/* 4 stars */
+#r4:checked ~ .widget .s1,
+#r4:checked ~ .widget .s2,
+#r4:checked ~ .widget .s3,
+#r4:checked ~ .widget .s4 { color: var(--star-on); }
+
+/* 5 stars */
+#r5:checked ~ .widget .s1,
+#r5:checked ~ .widget .s2,
+#r5:checked ~ .widget .s3,
+#r5:checked ~ .widget .s4,
+#r5:checked ~ .widget .s5 { color: var(--star-on); }
+
+/* ── FEEDBACK ── */
+.feedback { min-height: 32px; position: relative; }
+
+.msg {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--star-on);
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%) translateY(6px);
+  opacity: 0;
+  white-space: nowrap;
+  transition: opacity .3s ease, transform .3s ease;
+  pointer-events: none;
+}
+
+/* show correct message */
+#r1:checked ~ .widget .m1,
+#r2:checked ~ .widget .m2,
+#r3:checked ~ .widget .m3,
+#r4:checked ~ .widget .m4,
+#r5:checked ~ .widget .m5 {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  position: relative;
+  left: auto;
+}
